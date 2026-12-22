@@ -1,0 +1,23 @@
+# https://github.com/marketplace/actions/github-wiki-action
+# Publishes wiki/ to the GitHub wiki only after a push to master.
+# Pull requests do not publish, so draft pages stay on the branch until merge.
+# The wiki feature must be enabled, and the wiki git repo has to exist
+# (create one page in the wiki UI if the first run cannot push).
+name: Publish wiki
+on:
+  push:
+    branches: [master]
+    paths:
+      - wiki/**
+      - .github/workflows/publish_wiki.yml
+concurrency:
+  group: publish-wiki
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  publish-wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Andrew-Chen-Wang/github-wiki-action@v5
